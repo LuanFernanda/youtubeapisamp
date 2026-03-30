@@ -1,0 +1,20 @@
+version: '3.9'
+services:
+  convert-api:
+    env_file:
+      - .env
+    environment:
+      # The environment variable is now set inside the .env file.
+      # If you don't have the file ".env", please make it and put 
+      # API_KEY={api key here}
+      # in it. 
+      - API_KEY=${API_KEY:?API_KEY variable is not set in .env!}
+    build: .
+    restart: unless-stopped
+    volumes:
+      - yt-api-files:/var/www/html
+    ports:
+      - ${HOST_PORT:-80}:80
+
+volumes:
+  yt-api-files:
